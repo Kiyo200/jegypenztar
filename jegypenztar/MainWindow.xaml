@@ -1,0 +1,49 @@
+﻿<Window x:Class="JegyvasarloApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Jegyvásárló alkalmazás" Height="450" Width="400">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,5">
+            <Label Content="Név:" Width="100"/>
+            <TextBox x:Name="txtNev" Width="250"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,5">
+            <Label Content="E-mail:" Width="100"/>
+            <TextBox x:Name="txtEmail" Width="250"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,5">
+            <Label Content="Előadás:" Width="100"/>
+            <ComboBox x:Name="cmbEloadas" Width="250">
+                <ComboBoxItem Content="Macskák"/>
+                <ComboBoxItem Content="Rómeó és Júlia"/>
+                <ComboBoxItem Content="Hamlet"/>
+            </ComboBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,5">
+            <Label Content="Jegyek száma:" Width="100"/>
+            <TextBox x:Name="txtDarab" Width="100"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="0,10">
+            <Button x:Name="btnSzamol" Content="Számolás és Mentés" Width="150" Margin="0,0,10,0" Click="btnSzamol_Click"/>
+            <Button x:Name="btnBetolt" Content="Betöltés" Width="100" Click="btnBetolt_Click"/>
+        </StackPanel>
+
+        <Label Grid.Row="5" x:Name="lblOsszeg" Content="Fizetendő: 0 Ft" FontWeight="Bold" Margin="0,5"/>
+
+        <ListBox Grid.Row="6" x:Name="lstVasarlasok" Margin="0,10,0,0"/>
+    </Grid>
+</Window>
